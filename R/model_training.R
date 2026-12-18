@@ -836,7 +836,7 @@ compare_models <- function(data, target_col, task_type,
 get_method_display_name <- function(engine) {
  switch(
    engine,
-   "glmnet" = "Lasso/Ridge Regression",
+   "glmnet" = "Lasso Regression",
    "ranger" = "Random Forest",
    "xgboost" = "XGBoost",
    "kernlab" = "Support Vector Machine",

@@ -1856,7 +1856,7 @@ generate_tidymodels_code <- function(method, task_info, data, profile) {
    engine,
 
    "glmnet" = paste0(
-     "# LASSO/Ridge regression with automatic tuning
+     "# Lasso regression (mixture = 1) with automatic tuning
 ",
      "model_spec <- ", if(task_type == "regression") "linear_reg" else "multinom_reg",
      "(penalty = tune(), mixture = 1) %>%
