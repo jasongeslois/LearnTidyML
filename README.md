@@ -18,7 +18,7 @@ An interactive R package with Shiny interface that helps users select appropriat
 LearnTidyML helps guide your choice of machine learning methods. Import your data, and LearnTidyML will:
 
 1. **Profile your data** - Understand structure, types, and quality
-2. **Detect the ML task** - Classification, regression, clustering, etc.
+2. **Detect the ML task** - Binary classification, multi-class classification, or regression
 3. **Recommend methods** - Suggest appropriate algorithms with explanations
 4. **Clean your data** - Handle missing values, outliers, and transformations
 5. **Train models** - Build and compare multiple models automatically
@@ -100,8 +100,8 @@ Automatic analysis includes:
 - Binary Classification
 - Multi-class Classification
 - Regression
-- Clustering
-- Time Series (potential future support)
+
+(Clustering and time series aren't supported yet; see Future Enhancements.)
 
 **Recommendations include:**
 - Suitable algorithms for your task
@@ -136,14 +136,12 @@ Interactive tools for:
 
 **Performance metrics:**
 - **Classification**: Accuracy, Precision, Recall, F1, ROC-AUC
-- **Regression**: RMSE, MAE, R-squared, MAPE
-- **Statistical tests**: Validation of results
+- **Regression**: RMSE, MAE, R-squared
 
 **Visualizations:**
 - Confusion matrices (classification)
 - Actual vs. Predicted plots (regression)
 - Feature importance
-- Learning curves
 
 **Plain-English explanations:**
 - What the metrics mean
@@ -171,7 +169,7 @@ Import new data to:
 
 ### Regression
 - **Linear Regression** - Simple, interpretable baseline
-- **Ridge/Lasso Regression** - Regularized linear models
+- **Lasso Regression** - Regularized linear model that can drop unhelpful variables
 - **Decision Tree** - Non-linear relationships
 - **Random Forest** - Robust ensemble
 - **Gradient Boosting (XGBoost)** - High-performance
@@ -183,24 +181,24 @@ Import new data to:
 ### Required Packages
 Automatically installed with LearnTidyML:
 ```r
-# Core packages
-shiny, shinydashboard, shinyjs, dplyr, tidyr, ggplot2
-
-# ML framework (tidymodels)
-tidymodels, parsnip, recipes, workflows, tune, yardstick, rsample
+# App
+shiny, shinydashboard, shinyjs, DT
 
 # Data handling
-readr, readxl, haven, DT, skimr
+dplyr, tidyr, purrr, tibble, readr, readxl, haven
 
-# Utilities
-glue, stringr, tibble, magrittr, rlang, markdown, knitr
+# Modelling (tidymodels components)
+parsnip, recipes, workflows, tune, yardstick, rsample, dials
+
+# Plots, reports and utilities
+ggplot2, glue, magrittr, rlang, markdown, knitr, digest
 ```
 
 ### Optional ML Engine Packages
 For full functionality, install:
 ```r
 install.packages(c(
-  "glmnet",      # Ridge/Lasso
+  "glmnet",      # Lasso
   "ranger",      # Random Forest
   "xgboost",     # Gradient Boosting
   "kernlab",     # SVM
@@ -212,7 +210,7 @@ install.packages(c(
 ```
 
 ### System Requirements
-- **R**: 4.0.0 or higher
+- **R**: a current R release (developed and tested on R 4.4)
 - **RAM**: 4 GB minimum, 8 GB+ recommended
 - **Storage**: 500 MB for packages and data
 - **Browser**: Modern web browser (Chrome, Firefox, Edge)
@@ -294,7 +292,6 @@ Built-in validation ensures:
 - Stratified sampling for classification
 - Proper cross-validation
 - Appropriate metrics for task
-- Significance testing where applicable
 - Warning for common pitfalls
 
 ## Known Limitations
@@ -364,6 +361,7 @@ launch_LearnTidyML()
 ## Future Enhancements
 
 Potential features for future versions or additional related family of packages:
+- Clustering (unsupervised learning)
 - Deep learning support (neural networks)
 - Advanced hyperparameter tuning (Bayesian optimization)
 - Feature selection algorithms
