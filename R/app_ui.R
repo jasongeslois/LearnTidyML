@@ -33,7 +33,7 @@ app_ui <- function() {
    shinydashboard::dashboardSidebar(
      shinydashboard::sidebarMenu(
        id = "sidebar_menu",
-       shinydashboard::menuItem("1. import Data", tabName = "import", icon = icon("import")),
+       shinydashboard::menuItem("1. Import Data", tabName = "import", icon = icon("import")),
        shinydashboard::menuItem("2. Data Profile", tabName = "profile", icon = icon("chart-bar")),
        shinydashboard::menuItem("3. Task & Methods", tabName = "methods", icon = icon("robot")),
        shinydashboard::menuItem("4. Data Cleaning", tabName = "cleaning", icon = icon("broom")),

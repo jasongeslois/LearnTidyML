@@ -307,7 +307,7 @@ Built-in validation ensures:
 ## Security & Privacy
 
 - **Local execution**: All processing happens on your machine
-- **No data transmission**: Your data never leaves your computer
+- **No data transmission**: LearnTidyML does not send your data anywhere. If you host the app on a shared server, your data goes to that server
 - **Session isolation**: Each session is independent
 - **Automatic cleanup**: Data cleared when session ends
 - **File import limits**: 50 MB max to prevent resource abuse
@@ -396,7 +396,6 @@ Gemini (Google) for debugging and verification. https://gemini.google.com/app
 ## Credits
 
 **Created By**: Jason Geslois 
-**Version**: 0.3.2 
 **License**: MIT 
 
 ## Contributing
@@ -416,7 +415,7 @@ If you use LearnTidyML in your research, please cite:
 ```bibtex
 @software{learntidyml2025,
   author = {Geslois, Jason},
-  title = {LearnTidyML:Assistant to learning machine learning methods},
+  title = {LearnTidyML: Assistant to learning machine learning methods},
   year = {2025},
   url = {https://github.com/jasongeslois/LearnTidyML}
 }
